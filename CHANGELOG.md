@@ -44,12 +44,12 @@ Fixed
 * Placeholder labels reported as if they were values.
 * `currentCountry`, `currentState` and `currentCity` are ignored after the
   first build.
-* Missing and wrong places (#43, #54, #69, #70).
+* Missing and wrong places (#43, #53, #54, #69, #70).
 
 Performance
 
 * Loads one small file per country instead of parsing 7.8 MB of JSON on every
-  selection. The size of the package in a compressed app is about the same.
+  selection, and searches large lists faster. The size of the package in a compressed app is about the same.
 
 ## [0.2.7] - 2021/05/14
     * Added filterCountry - you can select only those countries which you to display in dropdown

@@ -13,6 +13,9 @@ void main() {
     expect(foldText("Hawke's Bay"), 'hawkes bay');
     expect(foldText(' Guinea - Bissau '), 'guinea bissau');
     expect(foldText('دبي'), 'دبي');
+    expect(foldText('New York'), 'new york');
+    expect(foldText(' New  York '), 'new york');
+    expect(foldText(''), '');
   });
 
   test('ranks codes, then prefixes, then words, then the rest', () {
