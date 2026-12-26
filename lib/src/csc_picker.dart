@@ -44,12 +44,14 @@ class CSCPicker extends StatefulWidget {
     this.disabledDropdownDecoration,
     this.dropdownIcon,
     this.inputDecoration,
+    this.inputDecorationBuilder,
     this.fieldHeight,
     this.selectedItemPadding,
     this.searchBarRadius,
     this.dropdownDialogRadius,
     this.theme,
     this.spacing = 10,
+    this.layoutBuilder,
     this.fieldBuilder,
     this.itemBuilder,
     this.flagState = CountryFlag.ENABLE,
@@ -148,6 +150,10 @@ class CSCPicker extends StatefulWidget {
   /// Replaces [dropdownDecoration] and [disabledDropdownDecoration].
   final InputDecoration? inputDecoration;
 
+  /// Like [inputDecoration], but with a decoration for each field, for example
+  /// to give them different icons.
+  final InputDecoration Function(CscField field)? inputDecorationBuilder;
+
   /// Height of each field. By default 48, or more if the text needs it.
   final double? fieldHeight;
 
@@ -168,6 +174,30 @@ class CSCPicker extends StatefulWidget {
 
   /// Space between the fields.
   final double spacing;
+
+  /// Places the fields, in place of [layout] and [spacing].
+  ///
+  /// The result can hold other widgets too, such as the rest of a form:
+  ///
+  /// ```dart
+  /// CSCPicker(
+  ///   layoutBuilder: (context, fields) => Column(
+  ///     children: [
+  ///       fields.country,
+  ///       TextFormField(),
+  ///       Row(
+  ///         children: [
+  ///           Expanded(child: fields.state),
+  ///           Expanded(child: fields.city),
+  ///         ],
+  ///       ),
+  ///     ],
+  ///   ),
+  /// )
+  /// ```
+  ///
+  /// A validation error is shown below the first field that needs attention.
+  final CscLayoutBuilder? layoutBuilder;
 
   /// Draws the fields, in place of the default look.
   final CscFieldBuilder? fieldBuilder;
@@ -697,30 +727,81 @@ class CSCPickerState extends State<CSCPicker> {
         onResetSelection: _reset,
         builder: (field) {
           final error = field.errorText;
-          final fields = _buildFields(field.context, error != null);
-          if (error == null) return fields;
-          final theme = Theme.of(field.context);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              fields,
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 0),
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    error,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.error,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          if (widget.layoutBuilder case final layoutBuilder?) {
+            return layoutBuilder(
+              field.context,
+              _buildSeparateFields(field.context, error),
+            );
+          }
+          return _withError(
+            field.context,
+            _buildFields(field.context, error != null),
+            error,
           );
         },
       ),
+    );
+  }
+
+  Widget _withError(BuildContext context, Widget child, String? error) {
+    if (error == null) return child;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        child,
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 0),
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              error,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The fields for a [CSCPicker.layoutBuilder], with [error] below the first
+  /// one that can still be filled in, or else below the last one.
+  CscFields _buildSeparateFields(BuildContext context, String? error) {
+    final value = controller.value;
+    final shown = [
+      if (widget.showCountry) CscField.country,
+      if (widget.showStates) CscField.state,
+      if (widget.showCities) CscField.city,
+    ];
+    final empty = shown.where(
+      (field) => switch (field) {
+        CscField.country => value.country == null,
+        CscField.state => value.state == null,
+        CscField.city => value.city == null,
+      },
+    );
+    final marked = empty.firstOrNull ?? shown.lastOrNull;
+    Widget build(CscField field) {
+      if (!shown.contains(field)) return const SizedBox.shrink();
+      final message = field == marked ? error : null;
+      // An input decoration shows the message itself, like a text field does.
+      if (widget.fieldBuilder == null && _decorationOf(field) != null) {
+        return _buildField(context, field, false, message);
+      }
+      return _withError(
+        context,
+        _buildField(context, field, error != null),
+        message,
+      );
+    }
+
+    return CscFields(
+      country: build(CscField.country),
+      state: build(CscField.state),
+      city: build(CscField.city),
     );
   }
 
@@ -758,7 +839,15 @@ class CSCPickerState extends State<CSCPicker> {
     );
   }
 
-  Widget _buildField(BuildContext context, CscField field, bool hasError) {
+  InputDecoration? _decorationOf(CscField field) =>
+      widget.inputDecorationBuilder?.call(field) ?? widget.inputDecoration;
+
+  Widget _buildField(
+    BuildContext context,
+    CscField field,
+    bool hasError, [
+    String? errorText,
+  ]) {
     final value = controller.value;
     final locale = widget.nameLocale;
     final (label, text, available, clear) = switch (field) {
@@ -800,7 +889,8 @@ class CSCPickerState extends State<CSCPicker> {
           details: details,
           // Only what is still missing is wrong.
           hasError: hasError && text == null && enabled,
-          inputDecoration: widget.inputDecoration,
+          inputDecoration: _decorationOf(field),
+          errorText: errorText,
           height: widget.fieldHeight,
           padding: widget.selectedItemPadding,
           textStyle: widget.selectedItemStyle,
