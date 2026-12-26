@@ -298,8 +298,3 @@ git clone --depth 1 https://github.com/dr5hn/countries-states-cities-database /t
 dart run tool/build_data.dart /tmp/csc
 flutter test
 ```
-
-## Thanks
-
-- Darshan Gada for the Countries States Cities Database
-- Okoh Emmanuel for [country_state_city_picker](https://github.com/prof22/country_state_city_picker)
