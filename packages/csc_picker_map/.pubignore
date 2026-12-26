@@ -1,0 +1,7 @@
+.dart_tool/
+.idea/
+build/
+pubspec.lock
+example/android/
+example/ios/
+example/web/
