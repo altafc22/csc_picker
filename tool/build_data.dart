@@ -30,6 +30,9 @@ void main(List<String> args) {
   final legacyCountries = legacy['countries'] as Map<String, dynamic>;
   final legacyStates = legacy['states'] as Map<String, dynamic>;
 
+  // Real places that the database no longer lists, by country and state id.
+  final restored = _read('tool/restored_cities.json') as Map<String, dynamic>;
+
   final countries = _rows('$source/countries/countries.json');
   final states = _rows('$source/states/states.json');
   final output = Directory('assets/data');
@@ -61,6 +64,13 @@ void main(List<String> args) {
         if (stateId == null) continue;
         cities.putIfAbsent(stateId, () => []).add(city['name'] as String);
       }
+    }
+
+    for (final MapEntry(:key, :value)
+        in ((restored[iso2] as Map<String, dynamic>?) ?? const {}).entries) {
+      cities
+          .putIfAbsent(int.parse(key), () => [])
+          .addAll((value as List).cast<String>());
     }
 
     final names = _uniqueNames(own);
@@ -151,6 +161,8 @@ Map<String, String>? _translations(Object? value, String name) {
           entry.value != name)
         entry.key as String: (entry.value as String).trim(),
   };
+  // Looking up pt-BR falls back to pt.
+  if (result['pt-BR'] == result['pt']) result.remove('pt-BR');
   return result.isEmpty ? null : result;
 }
 

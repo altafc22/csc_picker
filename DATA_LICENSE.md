@@ -12,6 +12,9 @@ The rest of this package has its own [license](LICENSE).
 `tool/build_data.dart` makes the files from the database: it splits them by
 country, drops fields the package does not use, and leaves out abandoned,
 destroyed, historical and religious places and repeated names within a state.
+It also adds back the places in `tool/restored_cities.json`. These come from an
+earlier version of the same database, and were checked against
+[GeoNames](https://www.geonames.org/) (CC BY 4.0).
 
 The database builds on other sources with credits of their own, among them
 GeoNames, OpenStreetMap contributors, Wikidata and national registers. They
