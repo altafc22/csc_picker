@@ -1,3 +1,9 @@
-/.idea/caches/deviceStreaming.xml
-/.idea/libraries/Dart_Packages.xml
-/.idea/caches/deviceStreaming.xml
+.DS_Store
+.dart_tool/
+.idea/
+.packages
+.vscode/
+*.iml
+build/
+coverage/
+pubspec.lock
