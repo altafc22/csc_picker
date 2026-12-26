@@ -7,9 +7,27 @@
    "Al Shamkhah City"
   ]
  },
+ "AI": {
+  "5285": [
+   "The Valley"
+  ]
+ },
  "AR": {
   "3634": [
    "Pocito"
+  ],
+  "4880": [
+   "Buenos Aires"
+  ]
+ },
+ "AS": {
+  "5375": [
+   "Pago Pago"
+  ]
+ },
+ "AZ": {
+  "584": [
+   "Siyazan"
   ]
  },
  "BD": {
@@ -119,6 +137,34 @@
    "Pīrganj"
   ]
  },
+ "BW": {
+  "5711": [
+   "Francistown"
+  ],
+  "5712": [
+   "Gaborone"
+  ],
+  "5713": [
+   "Jwaneng"
+  ],
+  "5714": [
+   "Lobatse"
+  ],
+  "5715": [
+   "Selibe Phikwe"
+  ],
+  "5716": [
+   "Sowa Town"
+  ]
+ },
+ "CA": {
+  "866": [
+   "Whitby"
+  ],
+  "875": [
+   "Saanich"
+  ]
+ },
  "CD": {
   "2741": [
    "Masina"
@@ -131,6 +177,12 @@
   ]
  },
  "CN": {
+  "2249": [
+   "Shanghai"
+  ],
+  "2276": [
+   "Tianjin"
+  ],
   "2279": [
    "Humen"
   ]
@@ -146,6 +198,61 @@
   ],
   "2904": [
    "Darien"
+  ]
+ },
+ "DZ": {
+  "4905": [
+   "El M'ghair"
+  ],
+  "4906": [
+   "El Menia"
+  ],
+  "4907": [
+   "Ouled Djellal"
+  ],
+  "4908": [
+   "Bordj Baji Mokhtar"
+  ],
+  "4909": [
+   "Béni Abbès"
+  ],
+  "4912": [
+   "Djanet"
+  ],
+  "4914": [
+   "In Guezzam"
+  ]
+ },
+ "EG": {
+  "3223": [
+   "El Shorouk"
+  ],
+  "3227": [
+   "Rafah"
+  ],
+  "3228": [
+   "Sadat City",
+   "Sirs El Layan"
+  ],
+  "3230": [
+   "New Beni Suef",
+   "Ihnasya El Madina"
+  ],
+  "3232": [
+   "Al Khusus",
+   "Kafr Shukr"
+  ],
+  "3236": [
+   "Sidfa"
+  ],
+  "3239": [
+   "Abu El Numrus"
+  ],
+  "3241": [
+   "Wadi El Natrun"
+  ],
+  "3243": [
+   "New Minya"
   ]
  },
  "ES": {
@@ -164,7 +271,15 @@
    "Bechem"
   ]
  },
+ "GT": {
+  "5239": [
+   "Zacapa"
+  ]
+ },
  "ID": {
+  "1805": [
+   "Jakarta"
+  ],
   "1810": [
    "Curug",
    "Labuan"
@@ -179,21 +294,123 @@
    "Modiin Ilit"
   ]
  },
+ "IM": {
+  "5307": [
+   "Douglas"
+  ]
+ },
  "IN": {
   "4010": [
    "Imphal"
   ],
+  "4012": [
+   "Mulugu"
+  ],
   "4026": [
    "Murudeshwara"
+  ],
+  "4035": [
+   "Neyveli"
   ],
   "4039": [
    "Harsūd",
    "Khamaria"
+  ],
+  "4040": [
+   "Chirmiri"
+  ],
+  "4853": [
+   "English Bazar (Malda)",
+   "Maheshtala"
+  ]
+ },
+ "IQ": {
+  "3959": [
+   "Al Mahmudiyah"
+  ],
+  "3960": [
+   "Abu Al Khasib",
+   "Al Madinah",
+   "Al Qurnah"
+  ],
+  "3961": [
+   "Al Shirqat"
+  ],
+  "3969": [
+   "Qaladiza"
   ]
  },
  "IR": {
   "3945": [
    "Shahre Jadide Andisheh"
+  ]
+ },
+ "JE": {
+  "5312": [
+   "Saint Helier"
+  ]
+ },
+ "KE": {
+  "184": [
+   "Mlolongo"
+  ],
+  "197": [
+   "Kitengela"
+  ],
+  "199": [
+   "Ruiru"
+  ]
+ },
+ "KP": {
+  "5718": [
+   "Nampo"
+  ],
+  "5719": [
+   "Kaesong"
+  ]
+ },
+ "KZ": {
+  "5454": [
+   "Shymkent"
+  ]
+ },
+ "MG": {
+  "2948": [
+   "Fianarantsoa",
+   "Ambositra",
+   "Manakara",
+   "Mananjary"
+  ],
+  "2949": [
+   "Toliara",
+   "Morondava",
+   "Tôlanaro"
+  ],
+  "2950": [
+   "Antsiranana",
+   "Ambanja",
+   "Ambilobe",
+   "Antalaha",
+   "Andoany (Hell-Ville)",
+   "Sambava"
+  ],
+  "2951": [
+   "Antananarivo",
+   "Antsirabe",
+   "Ambatolampy"
+  ],
+  "2952": [
+   "Ampasimanolotra",
+   "Mahanoro",
+   "Mahavelona",
+   "Marolambo",
+   "Vohibinany",
+   "Ambatondrazaka",
+   "Moramanga"
+  ],
+  "2953": [
+   "Mahajanga",
+   "Marovoay"
   ]
  },
  "MR": {
@@ -207,9 +424,25 @@
    "Nouakchott"
   ]
  },
+ "NG": {
+  "321": [
+   "Ikare"
+  ],
+  "322": [
+   "Ede"
+  ],
+  "323": [
+   "Ota"
+  ]
+ },
  "PH": {
   "1333": [
    "Marawi City"
+  ]
+ },
+ "PY": {
+  "5221": [
+   "Asunción"
   ]
  },
  "RU": {
@@ -236,21 +469,168 @@
    "Khartoum North"
   ]
  },
+ "SH": {
+  "5443": [
+   "Jamestown"
+  ]
+ },
+ "TC": {
+  "5363": [
+   "Providenciales"
+  ],
+  "5367": [
+   "Cockburn Town"
+  ]
+ },
  "TR": {
+  "2148": [
+   "Bartın"
+  ],
+  "2149": [
+   "Kütahya"
+  ],
+  "2151": [
+   "Edirne"
+  ],
+  "2153": [
+   "Bingöl"
+  ],
+  "2154": [
+   "Kilis"
+  ],
+  "2157": [
+   "Denizli"
+  ],
+  "2158": [
+   "Malatya"
+  ],
+  "2160": [
+   "Erzincan"
+  ],
+  "2164": [
+   "Eskişehir"
+  ],
+  "2166": [
+   "Iğdır"
+  ],
+  "2168": [
+   "Çankırı"
+  ],
   "2169": [
    "Belek",
    "Beykonak",
    "Mahmutlar"
   ],
+  "2171": [
+   "Konya"
+  ],
+  "2172": [
+   "Bolu"
+  ],
+  "2174": [
+   "Ordu"
+  ],
+  "2175": [
+   "Balıkesir"
+  ],
+  "2176": [
+   "Kırklareli"
+  ],
+  "2177": [
+   "Bayburt"
+  ],
+  "2178": [
+   "Kırıkkale"
+  ],
+  "2180": [
+   "Kırşehir"
+  ],
   "2182": [
    "Sarigerme",
    "Turgutreis"
   ],
+  "2183": [
+   "Şanlıurfa"
+  ],
+  "2185": [
+   "Ardahan"
+  ],
+  "2187": [
+   "Aydın"
+  ],
+  "2188": [
+   "Yozgat"
+  ],
+  "2189": [
+   "Niğde"
+  ],
+  "2190": [
+   "Hakkâri"
+  ],
+  "2191": [
+   "Artvin"
+  ],
+  "2193": [
+   "Ağrı"
+  ],
+  "2197": [
+   "Kastamonu"
+  ],
+  "2198": [
+   "Manisa"
+  ],
+  "2199": [
+   "Tokat"
+  ],
+  "2202": [
+   "Düzce"
+  ],
+  "2206": [
+   "Trabzon"
+  ],
+  "2207": [
+   "Siirt"
+  ],
+  "2208": [
+   "Kars"
+  ],
   "2211": [
    "Serinyol"
   ],
+  "2214": [
+   "Osmaniye"
+  ],
   "2217": [
    "Batikent"
+  ],
+  "2220": [
+   "Samsun"
+  ],
+  "2221": [
+   "Bilecik"
+  ],
+  "2222": [
+   "Isparta"
+  ],
+  "2223": [
+   "Karabük"
+  ],
+  "2224": [
+   "Mardin"
+  ],
+  "2225": [
+   "Şırnak"
+  ],
+  "2227": [
+   "Kahramanmaraş"
+  ]
+ },
+ "TW": {
+  "4965": [
+   "Keelung"
+  ],
+  "4966": [
+   "New Taipei City"
   ]
  },
  "US": {
@@ -265,6 +645,9 @@
  "VN": {
   "3818": [
    "Huyện Lâm Hà"
+  ],
+  "3825": [
+   "Lai Châu"
   ]
  },
  "ZA": {

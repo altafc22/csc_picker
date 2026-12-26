@@ -226,4 +226,31 @@ void main() {
       isNull,
     );
   });
+
+  test('lists Sharqia in Egypt, with or without the article', () async {
+    final repository = CscRepository();
+    for (final query in ['Sharqia', 'Al-Sharqia', 'الشرقية', 'EG-SHR']) {
+      final state = await repository.findState('EG', query);
+      expect(state?.code, 'EG-SHR', reason: query);
+    }
+    expect(await repository.findState('EG', 'Al-Nowhere'), isNull);
+  });
+
+  test('lists the city that a state is named after', () async {
+    final repository = CscRepository();
+    for (final (iso2, state, city) in [
+      ('MG', 'Antananarivo', 'Antananarivo'),
+      ('PY', 'Asuncion', 'Asuncion'),
+      ('KZ', 'Shymkent', 'Shymkent'),
+      ('TR', 'Konya', 'Konya'),
+      ('EG', 'Al-Sharqia', 'Zagazig'),
+    ]) {
+      final found = (await repository.findState(iso2, state))!;
+      expect(
+        await repository.findCity(found, city),
+        isNotNull,
+        reason: '$city, $iso2',
+      );
+    }
+  });
 }

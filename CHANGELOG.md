@@ -1,3 +1,12 @@
+## 1.0.1
+
+* Adds 131 missing cities, among them Antananarivo, Asunción, Shymkent, Konya,
+  Trabzon, Rafah and El Shorouk.
+* Moves cities of Toamasina, Madagascar, that were listed under Antsiranana.
+* Search finds a place typed with an Arabic article in front that the list
+  leaves out: "Al-Sharqia" finds Sharqia in Egypt. So does `findState`.
+* Answers common questions in the README, and describes the package better.
+
 ## 1.0.0
 
 Rewritten for current Flutter. See
