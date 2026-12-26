@@ -1,3 +1,15 @@
+## 1.1.0
+
+* Flags are pictures now, so that they look the same on every platform. Windows
+  showed two letters instead. The new `flagBuilder` draws them in another way,
+  and `CscCountryFlag` shows them in your own widgets.
+* `CscFieldDetails` has the selected `country`.
+* The README shows how to add a phone number field, with `csc_phone_field`.
+* The ripple of a row no longer shows behind the search box.
+
+To keep the emoji:
+`flagBuilder: (context, country) => Text(country.flag)`.
+
 ## 1.0.1
 
 * Adds 131 missing cities, among them Antananarivo, Asunción, Shymkent, Konya,

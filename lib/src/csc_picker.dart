@@ -54,6 +54,7 @@ class CSCPicker extends StatefulWidget {
     this.layoutBuilder,
     this.fieldBuilder,
     this.itemBuilder,
+    this.flagBuilder,
     this.flagState = CountryFlag.ENABLE,
     this.layout = Layout.horizontal,
     this.pickerMode = CscPickerMode.dialog,
@@ -204,6 +205,13 @@ class CSCPicker extends StatefulWidget {
 
   /// Draws the choices, in place of the default look.
   final CscItemBuilder? itemBuilder;
+
+  /// Draws the flags, in place of the built-in pictures.
+  ///
+  /// ```dart
+  /// flagBuilder: (context, country) => CscCountryFlag.circle(country.iso2)
+  /// ```
+  final CscFlagBuilder? flagBuilder;
 
   /// Where to show flags.
   final CountryFlag flagState;
@@ -677,6 +685,7 @@ class CSCPickerState extends State<CSCPicker> {
         searchBarRadius: widget.searchBarRadius,
         radius: widget.dropdownDialogRadius,
         itemBuilder: widget.itemBuilder,
+        flagBuilder: widget.flagBuilder,
         autofocus: widget.autofocusSearch,
         theme: widget.theme,
       ),
@@ -881,12 +890,22 @@ class CSCPickerState extends State<CSCPicker> {
       flag: field == CscField.country && widget.flagState == CountryFlag.ENABLE
           ? value.country?.flag
           : null,
+      country: field == CscField.country ? value.country : null,
       open: enabled ? () => _open(context, field) : null,
       clear: enabled && widget.showClearButton && text != null ? clear : null,
     );
     return widget.fieldBuilder?.call(context, details) ??
         SelectorField(
           details: details,
+          flag: switch (details) {
+            CscFieldDetails(:final country?, flag: _?) => buildFlag(
+              context,
+              country,
+              widget.flagBuilder,
+              24,
+            ),
+            _ => null,
+          },
           // Only what is still missing is wrong.
           hasError: hasError && text == null && enabled,
           inputDecoration: _decorationOf(field),

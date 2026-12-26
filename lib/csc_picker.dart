@@ -6,6 +6,7 @@
 library;
 
 export 'src/controller.dart';
+export 'src/country_flag.dart';
 export 'src/csc_country.dart';
 export 'src/csc_picker.dart';
 export 'src/details.dart';
