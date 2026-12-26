@@ -41,7 +41,22 @@ final Map<int, String> _base = {
 
 /// Reduces [text] to a form for comparing and searching: lower case, without
 /// accents, apostrophes or repeated spaces. `São Tomé` becomes `sao tome`.
-String foldText(String text) {
+String foldText(String text) => _foldPlain(text) ?? _foldAny(text);
+
+/// Handles the most common case quickly: ASCII letters with single spaces.
+String? _foldPlain(String text) {
+  var previous = 0x20;
+  for (var i = 0; i < text.length; i++) {
+    final unit = text.codeUnitAt(i);
+    final isLetter =
+        (unit >= 0x61 && unit <= 0x7A) || (unit >= 0x41 && unit <= 0x5A);
+    if (!isLetter && !(unit == 0x20 && previous != 0x20)) return null;
+    previous = unit;
+  }
+  return previous == 0x20 ? null : text.toLowerCase();
+}
+
+String _foldAny(String text) {
   final buffer = StringBuffer();
   var pendingSpace = false;
   for (final rune in text.toLowerCase().runes) {

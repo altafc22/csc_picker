@@ -1,6 +1,8 @@
 import 'package:csc_picker/csc_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'custom_form.dart';
+
 void main() => runApp(const ExampleApp());
 
 class ExampleApp extends StatefulWidget {
@@ -73,7 +75,20 @@ class _AddressPageState extends State<AddressPage> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('csc_picker')),
+      appBar: AppBar(
+        title: const Text('csc_picker'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) => const CustomFormPage(),
+              ),
+            ),
+            child: const Text('Custom form'),
+          ),
+        ],
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),

@@ -19,6 +19,8 @@ screenshots:
     path: screenshot/search.png
   - description: Choosing a city from a bottom sheet.
     path: screenshot/bottom_sheet.png
+  - description: The fields placed among the other inputs of an address form.
+    path: screenshot/custom_form.png
   - description: Country names in Arabic with a dark theme.
     path: screenshot/dark_localized.png
   - description: Validation in a form.

@@ -12,16 +12,17 @@ Country, state and city picker for Flutter. Works offline, with 250 countries,
 | :-: | :-: | :-: |
 | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/form.png" width="220" alt="Fields with the United Arab Emirates, Abu Dhabi and Ghayathi selected"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/search.png" width="220" alt="Dialog listing the countries that match united"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/bottom_sheet.png" width="220" alt="List of cities in a bottom sheet"> |
 
-| Dark mode and localized names | Form validation |
-| :-: | :-: |
-| <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/dark_localized.png" width="220" alt="Countries in Arabic on a dark background"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/validation.png" width="220" alt="Error below the empty fields of a form"> |
+| Your own layout | Dark mode and localized names | Form validation |
+| :-: | :-: | :-: |
+| <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/custom_form.png" width="220" alt="Country, state and city placed between the name, street and ZIP fields of an address form"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/dark_localized.png" width="220" alt="Countries in Arabic on a dark background"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/validation.png" width="220" alt="Error below the empty fields of a form"> |
 
 - Search that ignores accents and understands ISO and dial codes
 - Validation, saving and resetting inside a `Form`
 - A controller to read, set and clear the selection
 - ISO codes, dial codes, currencies and flags
 - Country and state names in 19 languages
-- Light and dark themes, and builders for a design of your own
+- Place the fields anywhere in your form, with the look of your own inputs
+- Light and dark themes
 - All platforms: Android, iOS, web, macOS, Windows and Linux
 
 ## Getting started
@@ -108,6 +109,34 @@ CSCPicker(
 This translates the names of countries and states, not cities. Callbacks report
 English names whatever the language, so stored values stay the same.
 
+## Arranging the fields
+
+`layout` puts the fields below each other or side by side. For any other
+arrangement use `layoutBuilder`, which hands you the fields to place where you
+like, also with other inputs in between:
+
+```dart
+CSCPicker(
+  layoutBuilder: (context, fields) => Column(
+    spacing: 14,
+    children: [
+      fields.country,
+      TextFormField(),
+      Row(
+        spacing: 14,
+        children: [
+          Expanded(child: fields.state),
+          Expanded(child: fields.city),
+        ],
+      ),
+    ],
+  ),
+)
+```
+
+A validation error appears below the first field that needs attention. The
+[example](example/lib/custom_form.dart) has a complete address form.
+
 ## Styling
 
 The picker follows the theme of your app. To adjust it, use
@@ -123,6 +152,9 @@ CSCPicker(
   inputDecoration: const InputDecoration(border: OutlineInputBorder()),
 )
 ```
+
+`inputDecorationBuilder` does the same with a decoration for each field, for
+example to give them different icons.
 
 For a different design, draw the parts yourself:
 
