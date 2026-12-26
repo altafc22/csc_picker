@@ -12,6 +12,17 @@ topics:
   - address
   - form
   - picker
+screenshots:
+  - description: Country, state and city fields with flags and clear buttons.
+    path: screenshot/form.png
+  - description: Searching for a country by name, ISO code or dial code.
+    path: screenshot/search.png
+  - description: Choosing a city from a bottom sheet.
+    path: screenshot/bottom_sheet.png
+  - description: Country names in Arabic with a dark theme.
+    path: screenshot/dark_localized.png
+  - description: Validation in a form.
+    path: screenshot/validation.png
 
 environment:
   sdk: ^3.12.0
