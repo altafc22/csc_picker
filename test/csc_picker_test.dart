@@ -228,6 +228,73 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('fields can go anywhere in a form', (tester) async {
+    final form = GlobalKey<FormState>();
+    final street = TextEditingController();
+    addTearDown(street.dispose);
+    await pump(
+      tester,
+      Form(
+        key: form,
+        child: CSCPicker(
+          validator: CSCPicker.required(message: 'Needed'),
+          inputDecorationBuilder: (field) => InputDecoration(
+            border: const OutlineInputBorder(),
+            prefixIcon: Icon(
+              field == CscField.country ? Icons.public : Icons.place,
+            ),
+          ),
+          layoutBuilder: (context, fields) => Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(child: fields.state),
+                  Expanded(child: fields.city),
+                ],
+              ),
+              TextFormField(controller: street),
+              fields.country,
+            ],
+          ),
+        ),
+      ),
+    );
+    double top(String text) => tester.getTopLeft(find.text(text)).dy;
+    expect(top('Country'), greaterThan(top('State')));
+    expect(top('State'), top('City'));
+    expect(find.byIcon(Icons.public), findsOneWidget);
+    expect(find.byIcon(Icons.place), findsNWidgets(2));
+
+    await tester.enterText(find.byType(TextFormField), 'Main Street');
+    form.currentState!.validate();
+    await tester.pump();
+    expect(top('Needed'), greaterThan(top('Country')));
+
+    await choose(tester, 'Country', 'India');
+    // The error moved on to the state, next to which there is a city.
+    expect(top('Needed'), lessThan(top('Main Street')));
+    await choose(tester, 'State', 'Goa');
+    await choose(tester, 'City', 'Panaji');
+    expect(find.text('Needed'), findsNothing);
+    expect(form.currentState!.validate(), isTrue);
+    expect(street.text, 'Main Street');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('leaves out fields in a custom layout', (tester) async {
+    await pump(
+      tester,
+      CSCPicker(
+        showCities: false,
+        layoutBuilder: (context, fields) =>
+            Column(children: [fields.city, fields.country]),
+      ),
+    );
+    expect(find.text('Country'), findsOneWidget);
+    expect(find.text('State'), findsNothing);
+    expect(find.text('City'), findsNothing);
+  });
+
   testWidgets('lists all cities without a state field (#65)', (tester) async {
     CscSelection? selection;
     await pump(

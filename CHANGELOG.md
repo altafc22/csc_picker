@@ -21,7 +21,8 @@ New
 * `validator`, `onSaved` and `autovalidateMode` for use in a `Form` (#22).
 * Follows the theme of the app, including dark mode (#33).
 * `fieldBuilder` and `itemBuilder` for a custom design (#28, #32).
-* `inputDecoration` and `fieldHeight` to match other form fields (#28, #32).
+* `layoutBuilder` places the fields anywhere in your form (#28).
+* `inputDecoration`, `inputDecorationBuilder` and `fieldHeight` to match other form fields (#28, #32).
 * `showCountry` hides the country field (#28).
 * `dropdownLabelStyle` (#90), `spacing` (#87) and `dropdownIcon` (#77).
 * `nameLocale` shows countries and states in 19 languages (#35, #86).

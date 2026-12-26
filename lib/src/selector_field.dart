@@ -9,6 +9,7 @@ class SelectorField extends StatelessWidget {
     super.key,
     required this.details,
     this.hasError = false,
+    this.errorText,
     this.inputDecoration,
     this.height,
     this.padding,
@@ -31,6 +32,9 @@ class SelectorField extends StatelessWidget {
 
   /// Fixed height.
   final double? height;
+
+  /// Message for [inputDecoration] to show below the field.
+  final String? errorText;
 
   /// Space around the text.
   final EdgeInsetsGeometry? padding;
@@ -168,7 +172,8 @@ class SelectorField extends StatelessWidget {
         onTap: details.open,
         borderRadius: border is OutlineInputBorder ? border.borderRadius : null,
         child: SizedBox(
-          height: height,
+          // A message needs room below a field of fixed height.
+          height: errorText == null || height == null ? height : height! + 24,
           child: InputDecorator(
             isEmpty: text == null,
             expands: height != null,
@@ -183,7 +188,8 @@ class SelectorField extends StatelessWidget {
               suffixIcon: decoration.suffixIcon == null || details.clear != null
                   ? end
                   : null,
-              // The message itself is below the picker.
+              errorText: errorText,
+              // Marks a field whose message is elsewhere.
               enabledBorder: hasError ? decoration.errorBorder : null,
             ),
             child: text == null
