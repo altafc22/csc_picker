@@ -44,7 +44,7 @@ Fixed
 * Placeholder labels reported as if they were values.
 * `currentCountry`, `currentState` and `currentCity` are ignored after the
   first build.
-* Missing and wrong places (#43, #53, #54, #69, #70, #83).
+* Missing and wrong places (#43, #54, #69, #70).
 
 Performance
 

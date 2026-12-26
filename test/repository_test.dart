@@ -124,8 +124,8 @@ void main() {
     ];
     expect(await cities('UA'), contains('Kyiv')); // #69
     expect(await cities('NZ'), contains('Stratford')); // #70
-    expect(await cities('BD'), contains('Dhaka')); // #53
-    expect(await cities('NG'), isNotEmpty); // #83
+    expect(await cities('BD'), contains('Dhaka'));
+    expect(await cities('NG'), isNotEmpty);
     final tunisia = await repository.states('TN');
     expect(tunisia.map((s) => s.name), contains('Nabeul')); // #54
     final puglia = await state('IT', 'Puglia');
