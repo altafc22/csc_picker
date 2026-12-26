@@ -1,14 +1,15 @@
 name: csc_picker
 description: >-
-  Country, state and city picker for Flutter with search, flags, form
-  validation, localized names, dark mode and offline data for 250 countries.
-version: 1.0.0
+  Country state city picker for Flutter. Searchable dropdown fields for address
+  forms, with flags, ISO and phone codes, validation, localized names and
+  offline data.
+version: 1.0.1
 homepage: https://github.com/altafc22/csc_picker
 repository: https://github.com/altafc22/csc_picker
 issue_tracker: https://github.com/altafc22/csc_picker/issues
 topics:
   - country-picker
-  - city
+  - dropdown
   - address
   - form
   - picker

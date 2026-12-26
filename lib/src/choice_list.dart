@@ -390,10 +390,18 @@ class ChoiceIndex {
 
   /// The items that match [query]: codes first, then names that start with
   /// it, then names with a word that does, then names that contain it.
+  ///
+  /// If nothing matches, an Arabic article in front of [query] is ignored.
   List<CscItem> search(String query) {
     final text = foldText(query);
     if (text.isEmpty) return items;
-    final code = query.trim().toUpperCase();
+    final found = _find(text, query.trim().toUpperCase());
+    if (found.isNotEmpty) return found;
+    final bare = foldWithoutArticle(query);
+    return bare == null ? found : _find(bare, null);
+  }
+
+  List<CscItem> _find(String text, String? code) {
     final ranked = List.generate(4, (_) => <CscItem>[]);
     final seen = <Object>{};
     for (var i = 0; i < items.length; i++) {

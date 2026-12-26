@@ -1,12 +1,13 @@
-# csc_picker
+# csc_picker: country, state and city picker for Flutter
 
 [![pub package](https://img.shields.io/pub/v/csc_picker.svg)](https://pub.dev/packages/csc_picker)
 [![pub points](https://img.shields.io/pub/points/csc_picker)](https://pub.dev/packages/csc_picker/score)
 [![likes](https://img.shields.io/pub/likes/csc_picker)](https://pub.dev/packages/csc_picker)
 [![CI](https://github.com/altafc22/csc_picker/actions/workflows/ci.yml/badge.svg)](https://github.com/altafc22/csc_picker/actions/workflows/ci.yml)
 
-Country, state and city picker for Flutter. Works offline, with 250 countries,
-5,300 states and 165,000 cities.
+Three linked dropdown fields for choosing a country, then its states, then its
+cities. Made for address, sign-up and checkout forms. It works offline, with
+250 countries, 5,300 states and provinces, and 165,000 cities.
 
 | Fields | Search | Bottom sheet |
 | :-: | :-: | :-: |
@@ -19,7 +20,7 @@ Country, state and city picker for Flutter. Works offline, with 250 countries,
 - Search that ignores accents and understands ISO and dial codes
 - Validation, saving and resetting inside a `Form`
 - A controller to read, set and clear the selection
-- ISO codes, dial codes, currencies and flags
+- Country flags, ISO country codes, phone codes and currencies
 - Country and state names in 19 languages
 - Place the fields anywhere in your form, with the look of your own inputs
 - Light and dark themes
@@ -221,6 +222,48 @@ CSCPicker(repository: MyRepository(), nameLocale: const Locale('ur'))
 ```
 
 Keep one instance of it, rather than making a new one in every `build`.
+
+## Common questions
+
+**How do I use it as a country picker only?**
+
+```dart
+CSCPicker(showStates: false, showCities: false)
+```
+
+**How do I list the states or cities of one country?**
+
+```dart
+CSCPicker(
+  defaultCountry: CscCountry.India,
+  showCountry: false,
+)
+```
+
+**How do I get the country code or phone code?**
+
+```dart
+CSCPicker(
+  onChanged: (selection) {
+    print(selection.country?.iso2); // IN
+    print(selection.country?.phoneCode); // 91
+    print(selection.country?.currency); // INR
+  },
+)
+```
+
+**How do I start from the country of the device?**
+
+```dart
+final code = PlatformDispatcher.instance.locale.countryCode;
+CSCPicker(defaultCountry: code == null ? null : CscCountry.fromIso2(code));
+```
+
+**A city is missing. What can I do?**
+
+[Add it from your app](#your-own-data-or-languages), and report it to the
+[database](https://github.com/dr5hn/countries-states-cities-database) so that
+everyone gets it.
 
 ## Migrating from 0.2
 
