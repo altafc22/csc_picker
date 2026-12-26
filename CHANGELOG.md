@@ -4,6 +4,7 @@
   showed two letters instead. The new `flagBuilder` draws them in another way,
   and `CscCountryFlag` shows them in your own widgets.
 * `CscFieldDetails` has the selected `country`.
+* The README shows how to add a phone number field, with `csc_phone_field`.
 * The ripple of a row no longer shows behind the search box.
 
 To keep the emoji:
