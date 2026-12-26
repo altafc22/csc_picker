@@ -1,13 +1,20 @@
 # csc_picker
 
 [![pub package](https://img.shields.io/pub/v/csc_picker.svg)](https://pub.dev/packages/csc_picker)
+[![pub points](https://img.shields.io/pub/points/csc_picker)](https://pub.dev/packages/csc_picker/score)
+[![likes](https://img.shields.io/pub/likes/csc_picker)](https://pub.dev/packages/csc_picker)
+[![CI](https://github.com/altafc22/csc_picker/actions/workflows/ci.yml/badge.svg)](https://github.com/altafc22/csc_picker/actions/workflows/ci.yml)
 
 Country, state and city picker for Flutter. Works offline, with 250 countries,
 5,300 states and 165,000 cities.
 
-| Form field | Bottom sheet | Dark mode and localized names |
+| Fields | Search | Bottom sheet |
 | :-: | :-: | :-: |
-| <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/form.png" width="240" alt="Country, state and city fields"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/bottom_sheet.png" width="240" alt="Searchable list of cities in a bottom sheet"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/dark_localized.png" width="240" alt="Countries in Arabic on a dark background"> |
+| <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/form.png" width="220" alt="Fields with the United Arab Emirates, Abu Dhabi and Ghayathi selected"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/search.png" width="220" alt="Dialog listing the countries that match united"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/bottom_sheet.png" width="220" alt="List of cities in a bottom sheet"> |
+
+| Dark mode and localized names | Form validation |
+| :-: | :-: |
+| <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/dark_localized.png" width="220" alt="Countries in Arabic on a dark background"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker/master/screenshot/validation.png" width="220" alt="Error below the empty fields of a form"> |
 
 - Search that ignores accents and understands ISO and dial codes
 - Validation, saving and resetting inside a `Form`
