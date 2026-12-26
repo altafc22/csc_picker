@@ -23,6 +23,8 @@ jobs:
           channel: stable
           flutter-version: ${{ matrix.flutter }}
       - run: flutter pub get
+      - run: flutter pub get
+        working-directory: packages/csc_picker_map
       - run: dart format --output=none --set-exit-if-changed .
         if: matrix.flutter == ''
       - run: flutter analyze
@@ -30,3 +32,5 @@ jobs:
       - run: flutter test
       - run: flutter test
         working-directory: example
+      - run: flutter test
+        working-directory: packages/csc_picker_map

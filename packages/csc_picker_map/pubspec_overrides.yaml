@@ -1,0 +1,4 @@
+# Until csc_picker 1.0.0 is on pub.dev, and for working on both together.
+dependency_overrides:
+  csc_picker:
+    path: ../..

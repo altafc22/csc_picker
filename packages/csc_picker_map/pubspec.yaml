@@ -1,0 +1,32 @@
+name: csc_picker_map
+description: >-
+  Pick a place on a map with a pin and fill in the country, state and city
+  fields of csc_picker. Works with OpenStreetMap, MapTiler or your own provider.
+version: 0.1.0
+homepage: https://github.com/altafc22/csc_picker/tree/master/packages/csc_picker_map
+repository: https://github.com/altafc22/csc_picker
+issue_tracker: https://github.com/altafc22/csc_picker/issues
+topics:
+  - map
+  - location
+  - address
+  - geocoding
+  - country-picker
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  csc_picker: ^1.0.0
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  http: ^1.6.0
+  latlong2: ^0.10.1
+  material_ui: ^1.0.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
