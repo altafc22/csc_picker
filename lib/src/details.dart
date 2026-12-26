@@ -11,6 +11,33 @@ typedef CscFieldBuilder =
 /// The row handles taps itself, so the result only has to draw the item.
 typedef CscItemBuilder = Widget Function(BuildContext context, CscItem item);
 
+/// Arranges the fields of the picker.
+typedef CscLayoutBuilder =
+    Widget Function(BuildContext context, CscFields fields);
+
+/// The fields of the picker, ready to be placed by a [CscLayoutBuilder].
+///
+/// Use each one at most once. A field that is left out, or turned off, takes
+/// no space.
+@immutable
+class CscFields {
+  /// Creates the set of fields.
+  const CscFields({
+    required this.country,
+    required this.state,
+    required this.city,
+  });
+
+  /// The country field.
+  final Widget country;
+
+  /// The state field.
+  final Widget state;
+
+  /// The city field.
+  final Widget city;
+}
+
 /// What a [CscFieldBuilder] needs to draw a field.
 @immutable
 class CscFieldDetails {
