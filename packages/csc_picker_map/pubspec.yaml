@@ -12,6 +12,11 @@ topics:
   - address
   - geocoding
   - country-picker
+screenshots:
+  - description: Choosing a place in Dubai with the pin on a map.
+    path: screenshot/map.png
+  - description: Country, state, city and street filled in from the map.
+    path: screenshot/filled.png
 
 environment:
   sdk: ^3.12.0

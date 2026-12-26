@@ -3,6 +3,10 @@
 Lets people pick a place on a map with a pin, and fills in the country, state
 and city fields of [csc_picker](https://pub.dev/packages/csc_picker).
 
+| Pick a place | Fields filled in |
+| :-: | :-: |
+| <img src="https://raw.githubusercontent.com/altafc22/csc_picker_map/main/screenshot/map.png" width="240" alt="Map of Dubai with a pin in the middle and the address below"> | <img src="https://raw.githubusercontent.com/altafc22/csc_picker_map/main/screenshot/filled.png" width="240" alt="Address form with country, state, city and street filled in"> |
+
 It is a package of its own so that apps without a map do not carry one.
 
 ## Usage
