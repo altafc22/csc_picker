@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported release, and the latest.
+        flutter: ["3.44.0", ""]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter }}
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+        if: matrix.flutter == ''
+      - run: flutter analyze
+        if: matrix.flutter == ''
+      - run: flutter test

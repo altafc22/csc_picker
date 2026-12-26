@@ -3,9 +3,9 @@ description: >-
   Pick a place on a map with a pin and fill in the country, state and city
   fields of csc_picker. Works with OpenStreetMap, MapTiler or your own provider.
 version: 0.1.0
-homepage: https://github.com/altafc22/csc_picker/tree/master/packages/csc_picker_map
-repository: https://github.com/altafc22/csc_picker
-issue_tracker: https://github.com/altafc22/csc_picker/issues
+homepage: https://github.com/altafc22/csc_picker_map
+repository: https://github.com/altafc22/csc_picker_map
+issue_tracker: https://github.com/altafc22/csc_picker_map/issues
 topics:
   - map
   - location

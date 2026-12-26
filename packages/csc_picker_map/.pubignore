@@ -5,3 +5,4 @@ pubspec.lock
 example/android/
 example/ios/
 example/web/
+.github/
