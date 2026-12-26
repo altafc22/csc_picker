@@ -83,7 +83,7 @@ class CscCountryInfo {
   /// Name used by versions of this package before 1.0, when different.
   final String? legacyName;
 
-  /// Flag emoji.
+  /// Flag emoji. Windows shows two letters instead: see `CscCountryFlag`.
   String get flag => String.fromCharCodes([
     for (final unit in iso2.toUpperCase().codeUnits) unit + 0x1F1E6 - 0x41,
   ]);

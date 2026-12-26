@@ -20,7 +20,7 @@ cities. Made for address, sign-up and checkout forms. It works offline, with
 - Search that ignores accents and understands ISO and dial codes
 - Validation, saving and resetting inside a `Form`
 - A controller to read, set and clear the selection
-- Country flags, ISO country codes, phone codes and currencies
+- Country flags on every platform, ISO country codes, phone codes and currencies
 - Country and state names in 19 languages
 - Place the fields anywhere in your form, with the look of your own inputs
 - Light and dark themes
@@ -174,9 +174,16 @@ CSCPicker(
 )
 ```
 
-Windows has no flag emoji. If that matters, set
-`flagState: CountryFlag.DISABLE` there, or draw your own flags from
-`country.iso2` in the builders.
+Flags are pictures that look the same on every platform. For another shape, or
+for the emoji of the platform, use `flagBuilder`:
+
+```dart
+CSCPicker(
+  flagBuilder: (context, country) => CscCountryFlag.circle(country.iso2),
+)
+```
+
+`CscCountryFlag` also works in your own widgets, and in the builders above.
 
 ## Other options
 

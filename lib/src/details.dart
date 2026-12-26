@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'models.dart';
 import 'options.dart';
 
 /// Builds one of the fields of the picker.
@@ -10,6 +11,10 @@ typedef CscFieldBuilder =
 ///
 /// The row handles taps itself, so the result only has to draw the item.
 typedef CscItemBuilder = Widget Function(BuildContext context, CscItem item);
+
+/// Draws the flag of a country, in the field and in the list.
+typedef CscFlagBuilder =
+    Widget Function(BuildContext context, CscCountryInfo country);
 
 /// Arranges the fields of the picker.
 typedef CscLayoutBuilder =
@@ -47,6 +52,7 @@ class CscFieldDetails {
     required this.label,
     this.text,
     this.flag,
+    this.country,
     this.open,
     this.clear,
   });
@@ -60,8 +66,12 @@ class CscFieldDetails {
   /// The selected name, or null when nothing is selected.
   final String? text;
 
-  /// The flag to show, or null when there is none or flags are turned off.
+  /// The flag to show as an emoji, or null when there is none or flags are
+  /// turned off. Windows shows two letters instead: see `CscCountryFlag`.
   final String? flag;
+
+  /// The selected country, if this is the country field.
+  final CscCountryInfo? country;
 
   /// Opens the list of choices. Null when the field is disabled.
   final VoidCallback? open;
@@ -101,7 +111,8 @@ class CscItem {
   /// A second line that tells apart items with the same name.
   final String? subtitle;
 
-  /// The flag to show, if any.
+  /// The flag to show as an emoji, if any. For a picture, see
+  /// `CscCountryFlag`.
   final String? flag;
 
   /// Other names that a search should match.

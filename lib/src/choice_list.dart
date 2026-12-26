@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'country_flag.dart';
 import 'details.dart';
 import 'fold.dart';
 import 'host_scope.dart';
+import 'models.dart';
 import 'options.dart';
 
 /// Appearance and texts of the list of choices.
@@ -21,6 +23,7 @@ class ChoiceListStyle {
     this.searchBarRadius,
     this.radius,
     this.itemBuilder,
+    this.flagBuilder,
     this.autofocus = true,
     this.theme,
   });
@@ -57,6 +60,9 @@ class ChoiceListStyle {
 
   /// Draws the items.
   final CscItemBuilder? itemBuilder;
+
+  /// Draws the flags.
+  final CscFlagBuilder? flagBuilder;
 
   /// Whether the search box takes the focus at once.
   final bool autofocus;
@@ -304,17 +310,23 @@ class _ChoiceListState extends State<_ChoiceList> {
     }
     if (_results.isEmpty) return _Message(text: widget.style.noResultsText);
     final pinned = _search.text.trim().isEmpty ? widget.pinned : 0;
-    return Scrollbar(
-      controller: _scroll,
-      child: ListView.builder(
+    // Ripples are drawn on the nearest Material, so it must end where the list
+    // does.
+    return Material(
+      type: MaterialType.transparency,
+      clipBehavior: Clip.hardEdge,
+      child: Scrollbar(
         controller: _scroll,
-        padding: const EdgeInsets.only(bottom: 8),
-        itemCount: _results.length,
-        itemBuilder: (context, index) {
-          final tile = _buildItem(theme, _results[index]);
-          if (pinned == 0 || index != pinned) return tile;
-          return Column(children: [const Divider(height: 9), tile]);
-        },
+        child: ListView.builder(
+          controller: _scroll,
+          padding: const EdgeInsets.only(bottom: 8),
+          itemCount: _results.length,
+          itemBuilder: (context, index) {
+            final tile = _buildItem(theme, _results[index]);
+            if (pinned == 0 || index != pinned) return tile;
+            return Column(children: [const Divider(height: 9), tile]);
+          },
+        ),
       ),
     );
   }
@@ -333,11 +345,12 @@ class _ChoiceListState extends State<_ChoiceList> {
       dense: true,
       selected: item.isSelected,
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-      leading: item.flag == null
-          ? null
-          : ExcludeSemantics(
-              child: Text(item.flag!, style: const TextStyle(fontSize: 22)),
-            ),
+      leading: switch (item.value) {
+        final CscCountryInfo country when item.flag != null => ExcludeSemantics(
+          child: buildFlag(context, country, widget.style.flagBuilder, 28),
+        ),
+        _ => null,
+      },
       title: Text(
         item.title,
         style: widget.style.itemStyle ?? const TextStyle(fontSize: 15),
@@ -348,6 +361,19 @@ class _ChoiceListState extends State<_ChoiceList> {
     );
   }
 }
+
+/// The flag of [country], drawn by [builder] if there is one.
+Widget buildFlag(
+  BuildContext context,
+  CscCountryInfo country,
+  CscFlagBuilder? builder,
+  double width,
+) =>
+    builder?.call(context, country) ??
+    (CscCountryFlag.has(country.iso2)
+        ? CscCountryFlag(country.iso2, width: width)
+        // A country that an app added itself.
+        : Text(country.flag, style: TextStyle(fontSize: width * 0.78)));
 
 class _Message extends StatelessWidget {
   const _Message({required this.text, this.action});

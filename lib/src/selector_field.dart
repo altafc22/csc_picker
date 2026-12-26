@@ -8,6 +8,7 @@ class SelectorField extends StatelessWidget {
   const SelectorField({
     super.key,
     required this.details,
+    this.flag,
     this.hasError = false,
     this.errorText,
     this.inputDecoration,
@@ -23,6 +24,9 @@ class SelectorField extends StatelessWidget {
 
   /// What to show.
   final CscFieldDetails details;
+
+  /// The flag in front of the name.
+  final Widget? flag;
 
   /// Whether to outline the field in the error color.
   final bool hasError;
@@ -131,11 +135,11 @@ class SelectorField extends StatelessWidget {
                   padding ?? const EdgeInsetsDirectional.fromSTEB(12, 0, 8, 0),
               child: Row(
                 children: [
-                  if (details.flag case final flag?)
+                  if (flag case final flag?)
                     ExcludeSemantics(
                       child: Padding(
                         padding: const EdgeInsetsDirectional.only(end: 8),
-                        child: Text(flag, style: const TextStyle(fontSize: 18)),
+                        child: flag,
                       ),
                     ),
                   Expanded(
@@ -160,7 +164,6 @@ class SelectorField extends StatelessWidget {
 
   Widget _buildInput(InputDecoration decoration, TextStyle base, Widget end) {
     final text = details.text;
-    final flag = details.flag;
     final border = decoration.border;
     return Semantics(
       container: true,
@@ -195,11 +198,19 @@ class SelectorField extends StatelessWidget {
             child: text == null
                 ? null
                 : ExcludeSemantics(
-                    child: Text(
-                      flag == null ? text : '$flag  $text',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textStyle ?? base,
+                    child: Row(
+                      spacing: 8,
+                      children: [
+                        ?flag,
+                        Expanded(
+                          child: Text(
+                            text,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textStyle ?? base,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
           ),
