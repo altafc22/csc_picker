@@ -85,3 +85,15 @@ String _foldAny(String text) {
   }
   return buffer.toString();
 }
+
+/// Matches an Arabic article in front of a folded name: "al ", "el ", "ash "
+/// and so on.
+final _article = RegExp(r'^(al|el|ad|adh|an|ar|as|ash|at|ath|az)[ -]');
+
+/// The folded [text] without an Arabic article in front, or null if it has
+/// none. The data lists some places without it: "Al-Sharqia" is "Sharqia".
+String? foldWithoutArticle(String text) {
+  final folded = foldText(text);
+  final rest = folded.replaceFirst(_article, '').trim();
+  return rest == folded || rest.isEmpty ? null : rest;
+}

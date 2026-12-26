@@ -159,7 +159,8 @@ class CscRepository {
         return state;
       }
     }
-    return null;
+    final bare = foldWithoutArticle(query);
+    return bare == null ? null : findState(iso2, bare);
   }
 
   /// Finds a state by its [id].

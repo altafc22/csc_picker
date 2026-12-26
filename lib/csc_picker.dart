@@ -1,4 +1,5 @@
-/// Country, state and city picker with search and offline data.
+/// Country, state and city picker with search and offline data: linked dropdown
+/// fields for address forms, with flags, ISO country codes and phone codes.
 ///
 /// Start with `CSCPicker`. Use `CscPickerController` to change the selection
 /// from code, and `CscRepository` to use the data without the widget.

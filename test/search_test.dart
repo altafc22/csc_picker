@@ -40,4 +40,22 @@ void main() {
     expect(index.search('  '), hasLength(4));
     expect(index.search('zzz'), isEmpty);
   });
+
+  test('ignores an Arabic article only when nothing else matches', () {
+    CscItem item(String title) =>
+        CscItem(field: CscField.state, value: title, title: title);
+    final index = ChoiceIndex([
+      item('Sharqia'),
+      item('Al Jawf'),
+      item('El Oro'),
+      item('Oromia'),
+    ]);
+    Iterable<String> titles(String query) =>
+        index.search(query).map((i) => i.title);
+    expect(titles('Al-Sharqia'), ['Sharqia']);
+    expect(titles('ash sharqia'), ['Sharqia']);
+    expect(titles('El Oro'), ['El Oro']);
+    expect(titles('al'), ['Al Jawf']);
+    expect(titles('Al-Nowhere'), isEmpty);
+  });
 }

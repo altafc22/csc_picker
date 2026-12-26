@@ -30,8 +30,11 @@ void main(List<String> args) {
   final legacyCountries = legacy['countries'] as Map<String, dynamic>;
   final legacyStates = legacy['states'] as Map<String, dynamic>;
 
-  // Real places that the database no longer lists, by country and state id.
+  // Real places that the database does not list, by country and state id.
   final restored = _read('tool/restored_cities.json') as Map<String, dynamic>;
+
+  // Places that the database lists in the wrong state, by country and state id.
+  final misplaced = _read('tool/misplaced_cities.json') as Map<String, dynamic>;
 
   final countries = _rows('$source/countries/countries.json');
   final states = _rows('$source/states/states.json');
@@ -66,6 +69,10 @@ void main(List<String> args) {
       }
     }
 
+    for (final MapEntry(:key, :value)
+        in ((misplaced[iso2] as Map<String, dynamic>?) ?? const {}).entries) {
+      cities[int.parse(key)]?.removeWhere((value as List).contains);
+    }
     for (final MapEntry(:key, :value)
         in ((restored[iso2] as Map<String, dynamic>?) ?? const {}).entries) {
       cities
