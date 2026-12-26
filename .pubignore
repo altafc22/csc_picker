@@ -1,0 +1,10 @@
+.dart_tool/
+.github/
+.idea/
+build/
+coverage/
+pubspec.lock
+tool/
+example/android/
+example/ios/
+example/web/

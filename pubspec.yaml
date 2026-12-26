@@ -1,21 +1,32 @@
 name: csc_picker
-description: A flutter package to display list of Countries, States and Cities depends on Selected, also you can search country, state, and city all around the world.
-version: 0.2.7
+description: >-
+  Country, state and city picker for Flutter with search, flags, form
+  validation, localized names, dark mode and offline data for 250 countries.
+version: 1.0.0
 homepage: https://github.com/altafc22/csc_picker
+repository: https://github.com/altafc22/csc_picker
+issue_tracker: https://github.com/altafc22/csc_picker/issues
+topics:
+  - country-picker
+  - city
+  - address
+  - form
+  - picker
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
-  flutter: ">=1.17.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
 
 dev_dependencies:
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
 flutter:
-
   assets:
-    - lib/assets/
+    - assets/data/
